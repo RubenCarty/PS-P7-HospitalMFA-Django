@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — UQ·SecureHIS{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 mb-4">
+        <h2>Panel Principal</h2>
+        <p class="text-muted">Bienvenido, <strong>{{ user.get_full_name }}</strong></p>
+    </div>
+</div>
+
+{% if rol == 'admin' %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card border-primary">
+            <div class="card-body text-center">
+                <h3 class="text-primary">{{ stats.total_usuarios }}</h3>
+                <p>Usuarios registrados</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-success">
+            <div class="card-body text-center">
+                <h3 class="text-success">{{ stats.total_expedientes }}</h3>
+                <p>Expedientes clínicos</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-warning">
+            <div class="card-body text-center">
+                <h3 class="text-warning">{{ stats.sin_mfa }}</h3>
+                <p>Usuarios sin MFA ⚠️</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="mt-4">
+    <a href="/expedientes/" class="btn btn-primary me-2">Ver Expedientes</a>
+    <a href="/auditoria/" class="btn btn-secondary me-2">Ver Auditoría</a>
+    <a href="/admin/" class="btn btn-danger">Panel Admin Django</a>
+</div>
+
+{% elif rol == 'medico' %}
+<div class="card">
+    <div class="card-body">
+        <h4>Mis Pacientes</h4>
+        <p>Tienes <strong>{{ stats.mis_pacientes }}</strong> expedientes activos.</p>
+        <a href="/expedientes/" class="btn btn-primary">Ver Expedientes</a>
+        <a href="/expedientes/nuevo/" class="btn btn-success ms-2">Nuevo Expediente</a>
+    </div>
+</div>
+
+{% elif rol == 'enfermero' %}
+<div class="card">
+    <div class="card-body">
+        <h4>Mis Pacientes — Pabellón {{ user.pabellon }}</h4>
+        <p>Turno activo: <strong>{{ user.turno }}</strong>
+           {% if user.turno_activo %}<span class="badge bg-success">Activo</span>{% else %}<span class="badge bg-secondary">Fuera de turno</span>{% endif %}
+        </p>
+        <a href="/expedientes/" class="btn btn-primary">Ver Expedientes</a>
+    </div>
+</div>
+
+{% elif rol == 'paciente' %}
+<div class="card">
+    <div class="card-body">
+        <h4>Mi Expediente Clínico</h4>
+        <p>Tienes <strong>{{ stats.mis_expedientes }}</strong> expedientes registrados.</p>
+        <a href="/expedientes/" class="btn btn-primary">Ver mi Expediente</a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

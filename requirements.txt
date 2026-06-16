@@ -1,0 +1,57 @@
+# UQ·SecureHIS — PS-P7 Dependencies
+# pip install -r requirements.txt
+
+# Core Django
+Django==5.0.6
+django-environ==0.11.2
+
+# MFA
+django-otp==1.5.2
+django-two-factor-auth==1.16.0
+qrcode[pil]==7.4.2
+
+# Anti-brute-force
+django-axes==6.5.0
+
+# Cifrado PHI
+django-cryptography==1.1
+
+# API REST
+djangorestframework==3.15.1
+djangorestframework-simplejwt==5.3.1
+django-cors-headers==4.3.1
+drf-spectacular==0.27.2
+
+# Base de datos
+psycopg2-binary==2.9.9
+
+# Cache / Sesiones
+redis==5.0.4
+django-redis==5.4.0
+
+# Celery (tareas async — notificaciones SMS)
+celery==5.4.0
+
+# Azure
+azure-keyvault-secrets==4.8.0
+azure-identity==1.16.0
+
+# Security & Compliance
+django-csp==3.8
+django-security==0.17.0
+
+# Testing
+pytest==8.2.0
+pytest-django==4.8.0
+factory-boy==3.3.0
+coverage==7.5.1
+
+# SAST
+bandit==1.7.8
+safety==3.2.0
+
+# Utilities
+Pillow==10.3.0
+python-decouple==3.8
+whitenoise==6.6.0
+gunicorn==22.0.0
